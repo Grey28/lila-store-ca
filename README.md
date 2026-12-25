@@ -102,13 +102,33 @@ Lila/
 ├── src/
 │   ├── main.jsx                → arranque de React y router
 │   ├── App.jsx                 → rutas y scroll al cambiar de página
-│   ├── components/             → header, drawers, tarjetas, modales, iconos y checkout
-│   ├── data/                   → graphics.js (logo, sprite SVG) y colombia.js (departamentos)
-│   ├── lib/                    → sesión, auth, catálogo, imágenes, carrito, pedidos, pagos y formato
+│   ├── components/             → header, drawers, tarjetas, modales, iconos, redes y checkout
+│   ├── data/                   → datos separados del diseño: products.js, store.js, payments.js, colombia.js y graphics.js (SVG)
+│   ├── lib/                    → lógica y acceso a datos: sesión, auth, catálogo, carrito, pedidos, pagos, contacto y formato
 │   ├── pages/                  → LandingPage, AuthPage, StorePage, CheckoutPage y PaymentPage
 │   └── styles/                 → base.css, landing.css, auth.css y checkout.css
 └── legacy-static/              → versión estática anterior (respaldo)
 ```
+
+## Datos separados del diseño (preparado para base de datos)
+
+Los datos de negocio viven **solo** en `src/data/`. Las páginas y componentes
+son presentación y no tienen productos, cuentas bancarias ni datos de contacto
+escritos a mano.
+
+| Archivo de datos | Qué contiene | Quién lo consume | Al llegar la base de datos |
+| ---------------- | ------------ | ---------------- | -------------------------- |
+| `src/data/products.js` | `SEED_PRODUCTS` (nombre, referencia, precio, etiqueta, tipo e imagen) y `PRODUCT_BADGES`. | `src/lib/catalog.js` y `ProductModal`. | Cambiar `loadCatalog` / `saveCatalog` de `src/lib/catalog.js` por llamadas a la API; el resto no cambia. |
+| `src/data/store.js` | `STORE` (marca, web, correo, WhatsApp, horario, legales) y `STORE_SOCIALS`. | Portada, footer, menú, WhatsApp flotante y checkout. | Traer la configuración de la tienda desde el backend. |
+| `src/data/payments.js` | `SHIPPING_FEE`, `SHIPPING_LABEL`, `PAYMENT_METHODS`, `TRANSFER_ACCOUNTS` y `TRANSFER_STEPS`. | Checkout, pedidos y página de pago. | Cargar métodos, cuentas y costo de envío desde el backend. |
+| `src/data/colombia.js` | `COLOMBIA_DEPARTMENTS` (33 departamentos). | Selector de entrega del checkout. | Se mantiene igual (catálogo estático). |
+| `src/data/graphics.js` | SVG de diseño: logo, iconos, ilustraciones y arte del hero. | Componentes visuales. | No contiene datos de negocio; no se conecta a la base de datos. |
+| `src/lib/cart.js`, `orders.js`, `auth.js`, `session.js` | Acceso a `localStorage` (carrito, pedidos, cuentas y sesión). | Tienda, cuenta y checkout. | Sustituir su interior por llamadas a la API manteniendo las mismas funciones. |
+
+Los enlaces de WhatsApp se generan solos con `whatsappUrl()` de
+`src/lib/contact.js` a partir de `STORE.whatsapp`; no hay números repetidos por
+el código. La lógica de pagos y el mensaje del comprobante están en
+`src/lib/payments.js`.
 
 ## Paleta utilizada (según la tabla de marca)
 
@@ -307,10 +327,12 @@ porque la sesión guarda una marca `admin: true` al iniciar sesión con ellos.
 | Texto "Sobre la tienda" | Sección `id="sobre"` de `src/pages/LandingPage.jsx`. |
 | Logo | `logoSvg` en `src/data/graphics.js` (o reemplaza el componente `src/components/Logo.jsx` por una imagen). |
 | Icono de la pestaña | Reemplaza los archivos de `public/` (`favicon-32.png`, `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`) manteniendo los mismos nombres y tamaños. |
-| Número de WhatsApp | Busca `573000000000` en `src/` y cámbialo por el real. |
-| Dominio visible | Primera diapositiva de `src/pages/StorePage.jsx` (`www.lilastoreca.com`). |
-| Productos y precios | `SEED_PRODUCTS` en `src/lib/catalog.js`, o usa el modo administrador. |
-| Datos bancarios, envío y WhatsApp del checkout | `TRANSFER_ACCOUNTS`, `SHIPPING_FEE` y `WHATSAPP_NUMBER` en `src/lib/payments.js` (valores de ejemplo). |
+| Número de WhatsApp | `STORE.whatsapp` y `STORE.whatsappDisplay` en `src/data/store.js` (los enlaces se generan solos). |
+| Dominio visible | `STORE.website` en `src/data/store.js`. |
+| Correo, horario, redes y textos legales | `STORE` y `STORE_SOCIALS` en `src/data/store.js`. |
+| Productos y precios | `SEED_PRODUCTS` en `src/data/products.js`, o usa el modo administrador. |
+| Etiquetas de producto | `PRODUCT_BADGES` en `src/data/products.js`. |
+| Datos bancarios y envío del checkout | `SHIPPING_FEE`, `TRANSFER_ACCOUNTS`, `TRANSFER_STEPS` y `PAYMENT_METHODS` en `src/data/payments.js` (valores de ejemplo). |
 | Páginas de checkout y pago | `src/pages/CheckoutPage.jsx`, `src/pages/PaymentPage.jsx` y estilos en `src/styles/checkout.css`. |
 | Departamentos del selector | `COLOMBIA_DEPARTMENTS` en `src/data/colombia.js`. |
 | Registro / inicio de sesión | Textos en `src/pages/AuthPage.jsx`; estilos en `src/styles/auth.css`; validaciones en `src/lib/auth.js`. |
@@ -318,7 +340,6 @@ porque la sesión guarda una marca `admin: true` al iniciar sesión con ellos.
 | Duración de la sesión | `SESSION_DAYS` en `src/lib/auth.js` (por defecto 30 días). |
 | Fotos de producto | Sube la imagen desde el modo administrador (botón **Editar**). |
 | Paleta | Variables al inicio de `src/styles/base.css` (`:root`). |
-| Redes sociales | Enlaces del footer en `src/pages/LandingPage.jsx` y `src/components/StoreFooter.jsx`. |
 
 > El logo es una **recreación en SVG** del logo enviado; si tienes el archivo
 > original en PNG/SVG, úsalo directamente para una fidelidad total.
@@ -344,7 +365,7 @@ porque la sesión guarda una marca `admin: true` al iniciar sesión con ellos.
 ## Siguientes pasos sugeridos
 
 1. Reemplazar ilustraciones por fotos reales de producto y los datos de ejemplo
-   de transferencia (`src/lib/payments.js`) por las cuentas reales.
+   de transferencia (`src/data/payments.js`) por las cuentas reales.
 2. Definir catálogo real (referencias, precios, variantes y stock).
 3. Conectar el checkout y los pedidos a un backend real y a una pasarela de pago
    (Wompi, Mercado Pago, ePayco…); hoy el pago es por transferencia con envío

@@ -12,7 +12,7 @@ import {
   PAYMENT_METHODS,
   SHIPPING_FEE,
   SHIPPING_LABEL,
-} from "../lib/payments";
+} from "../data/payments";
 import { getSession, isAdminSession, isGuestSession } from "../lib/session";
 import usePageMeta from "../lib/usePageMeta";
 import "../styles/checkout.css";

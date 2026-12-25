@@ -1,5 +1,5 @@
 import { KEYS, readJSON, writeJSON } from "./storage";
-import { DEFAULT_PAYMENT_METHOD, SHIPPING_FEE } from "./payments";
+import { DEFAULT_PAYMENT_METHOD, SHIPPING_FEE } from "../data/payments";
 
 /* Pedidos guardados solo en este navegador (demo). */
 

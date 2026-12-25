@@ -13,7 +13,9 @@ import {
   SHIPPING_LABEL,
   TRANSFER_ACCOUNTS,
   TRANSFER_STEPS,
-  WHATSAPP_DISPLAY,
+} from "../data/payments";
+import { STORE } from "../data/store";
+import {
   paymentMethodLabel,
   receiptMessage,
   whatsappLink,
@@ -252,7 +254,7 @@ export default function PaymentPage() {
                 <p className="checkout-secure">
                   <Icon name="shield" />
                   Envía el comprobante solo a nuestro WhatsApp oficial{" "}
-                  {WHATSAPP_DISPLAY}.
+                  {STORE.whatsappDisplay}.
                 </p>
               </section>
             </div>

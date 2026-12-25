@@ -1,10 +1,11 @@
 import Icon from "./Icon";
+import { whatsappUrl } from "../lib/contact";
 
 export default function WaFloat() {
   return (
     <a
       className="wa-float"
-      href="https://wa.me/573000000000"
+      href={whatsappUrl()}
       target="_blank"
       rel="noopener"
       aria-label="Escríbenos por WhatsApp"

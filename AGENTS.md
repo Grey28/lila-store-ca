@@ -29,3 +29,16 @@ Es idempotente: si un puerto ya escucha, no lo vuelve a lanzar.
 - `npm run build` → regenera `dist/` (incluye los iconos de `public/`).
 - `npm run dev` → servidor de desarrollo en primer plano.
 - `python serve.py` → servidor de `dist/` en `http://127.0.0.1:4173/`.
+
+## Actualizaciones al repositorio (Git)
+
+- Repositorio remoto **privado**: `https://github.com/Grey28/lila-store-ca` (rama `main`, remoto `origin`).
+- **No hacer commit ni push por cambios pequeños.** Los arreglos menores se dejan en el espacio de trabajo y se acumulan.
+- Solo subir cambios al remoto cuando sean **cambios grandes / hitos importantes** o cuando el usuario lo pida explícitamente.
+- Antes de subir, confirmar que `npm run build` funciona y que no se incluyen `node_modules/`, `dist/`, logs ni credenciales (ya cubiertos por `.gitignore`).
+
+## Datos separados del diseño
+
+- Los datos de negocio viven solo en `src/data/`: `products.js` (catálogo y etiquetas), `store.js` (marca, contacto, redes y legales), `payments.js` (envío, métodos y cuentas) y `colombia.js` (departamentos). `graphics.js` es solo diseño (SVG).
+- La lógica y el acceso al almacenamiento viven en `src/lib/` (`catalog.js`, `cart.js`, `orders.js`, `payments.js`, `contact.js`, `auth.js`, etc.). No escribir productos, cuentas, números de WhatsApp ni correos a mano en `pages/` o `components/`.
+- Al conectar una base de datos real, sustituir las funciones de acceso de `src/lib/` (por ejemplo `loadCatalog` / `saveCatalog`) manteniendo la forma de los datos.

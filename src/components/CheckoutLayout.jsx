@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { STORE } from "../data/store";
 import Icon from "./Icon";
 import Logo from "./Logo";
 
@@ -11,7 +12,7 @@ export function CheckoutHeader({ step }) {
         <Link className="checkout-brand" to="/tienda">
           <Logo className="checkout-logo" />
           <span className="checkout-brand-text">
-            Lila Store CA
+            {STORE.name}
             <small>Compra segura</small>
           </span>
         </Link>
@@ -51,7 +52,7 @@ export function CheckoutFooter() {
   return (
     <footer className="checkout-footer">
       <div className="wrap checkout-footer-in">
-        <p>© 2026 Lila Store CA · Compra segura</p>
+        <p>© 2026 {STORE.name} · Compra segura</p>
         <p>Pago por transferencia bancaria</p>
       </div>
     </footer>

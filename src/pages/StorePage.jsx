@@ -13,6 +13,7 @@ import StoreFooter from "../components/StoreFooter";
 import Toast from "../components/Toast";
 import WaFloat from "../components/WaFloat";
 import { categoryIllustrations, heroArt } from "../data/graphics";
+import { STORE } from "../data/store";
 import { loadCart, saveCart } from "../lib/cart";
 import {
   PRODUCT_TYPES,
@@ -22,6 +23,7 @@ import {
   makeProductId,
   saveCatalog,
 } from "../lib/catalog";
+import { whatsappUrl } from "../lib/contact";
 import { normalizeText } from "../lib/format";
 import {
   clearSession,
@@ -558,7 +560,7 @@ export default function StorePage() {
                         <span className="official-label">Sitio web oficial:</span>
                         <a className="pill" href="#coleccion">
                           <Icon name="globe" />
-                          <span>www.lilastoreca.com</span>
+                          <span>{STORE.website}</span>
                         </a>
                       </div>
                       <div className="official-row">
@@ -567,12 +569,12 @@ export default function StorePage() {
                         </span>
                         <a
                           className="pill"
-                          href="https://wa.me/573000000000"
+                          href={whatsappUrl()}
                           target="_blank"
                           rel="noopener"
                         >
                           <Icon name="wa" />
-                          <span>+57 300 000 0000</span>
+                          <span>{STORE.whatsappDisplay}</span>
                         </a>
                       </div>
                     </div>

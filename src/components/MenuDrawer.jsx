@@ -1,4 +1,6 @@
 import Icon from "./Icon";
+import { STORE } from "../data/store";
+import { whatsappUrl } from "../lib/contact";
 import { initials } from "../lib/session";
 
 export default function MenuDrawer({ open, session, onClose, onLogout }) {
@@ -12,7 +14,7 @@ export default function MenuDrawer({ open, session, onClose, onLogout }) {
     >
       <div className="drawer-head">
         <h2 id="menuTitle" className="wordmark wordmark--dark">
-          Lila <small>STORE CA</small>
+          {STORE.shortName} <small>STORE CA</small>
         </h2>
         <button
           className="icon-btn"
@@ -58,7 +60,7 @@ export default function MenuDrawer({ open, session, onClose, onLogout }) {
         <a href="#coleccion" onClick={onClose}>
           Ofertas
         </a>
-        <a href="https://wa.me/573000000000" target="_blank" rel="noopener">
+        <a href={whatsappUrl()} target="_blank" rel="noopener">
           Contacto
         </a>
       </nav>
@@ -67,14 +69,14 @@ export default function MenuDrawer({ open, session, onClose, onLogout }) {
         <p>¿Necesitas ayuda para elegir?</p>
         <a
           className="pill"
-          href="https://wa.me/573000000000"
+          href={whatsappUrl()}
           target="_blank"
           rel="noopener"
         >
           <Icon name="wa" />
           Escríbenos por WhatsApp
         </a>
-        <p className="menu-small">Lun a Sáb · 9:00 a 18:00</p>
+        <p className="menu-small">{STORE.hours}</p>
       </div>
     </aside>
   );

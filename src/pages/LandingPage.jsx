@@ -2,8 +2,11 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import Icon from "../components/Icon";
 import Logo from "../components/Logo";
+import StoreSocials from "../components/StoreSocials";
 import WaFloat from "../components/WaFloat";
+import { STORE } from "../data/store";
 import { authHref } from "../lib/auth";
+import { whatsappUrl } from "../lib/contact";
 import usePageMeta from "../lib/usePageMeta";
 import "../styles/landing.css";
 
@@ -13,12 +16,9 @@ function LandingFooter() {
       <div className="wrap footer-grid">
         <div className="footer-brand">
           <span className="wordmark">
-            Lila <small>STORE CA</small>
+            {STORE.shortName} <small>STORE CA</small>
           </span>
-          <p>
-            Maquillaje, cuidado de la piel y detalles que enamoran. Hecho con
-            cariño en Colombia.
-          </p>
+          <p>{STORE.description}</p>
         </div>
 
         <div className="footer-col">
@@ -30,39 +30,23 @@ function LandingFooter() {
 
         <div className="footer-col">
           <h3>Contacto</h3>
-          <a href="https://wa.me/573000000000" target="_blank" rel="noopener">
-            +57 300 000 0000
+          <a href={whatsappUrl()} target="_blank" rel="noopener">
+            {STORE.whatsappDisplay}
           </a>
-          <a href="mailto:hola@lilastoreca.com">hola@lilastoreca.com</a>
-          <p>Lun a Sáb · 9:00 a 18:00</p>
+          <a href={`mailto:${STORE.email}`}>{STORE.email}</a>
+          <p>{STORE.hours}</p>
         </div>
 
         <div className="footer-col">
           <h3>Síguenos</h3>
-          <div className="social">
-            <a href="#" aria-label="Instagram de Lila Store">
-              Instagram
-            </a>
-            <a href="#" aria-label="TikTok de Lila Store">
-              TikTok
-            </a>
-            <a
-              href="https://wa.me/573000000000"
-              target="_blank"
-              rel="noopener"
-            >
-              WhatsApp
-            </a>
-          </div>
+          <StoreSocials />
         </div>
       </div>
 
       <div className="wrap footer-bottom">
         <div className="footer-legal">
-          <p>© 2026 Lila Store CA. Todos los derechos reservados.</p>
-          <p className="footer-note">
-            Boceto de diseño · Los textos, precios e imágenes son de referencia.
-          </p>
+          <p>{STORE.legal.copyright}</p>
+          <p className="footer-note">{STORE.legal.note}</p>
         </div>
       </div>
     </footer>
@@ -92,8 +76,8 @@ export default function LandingPage() {
           <div className="intro-brand">
             <Logo className="intro-logo" />
             <span className="intro-brand-text">
-              Lila Store CA
-              <small>Belleza con cariño</small>
+              {STORE.name}
+              <small>{STORE.tagline}</small>
             </span>
           </div>
 
@@ -311,7 +295,7 @@ export default function LandingPage() {
             <div className="intro-band-actions">
               <a
                 className="intro-btn intro-btn--ghostlight"
-                href="https://wa.me/573000000000"
+                href={whatsappUrl()}
                 target="_blank"
                 rel="noopener"
               >

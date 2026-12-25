@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Icon from "./Icon";
 import { MAX_IMAGE_BYTES, prepareImage } from "../lib/images";
+import { PRODUCT_BADGES } from "../data/products";
 
 const emptyForm = {
   name: "",
@@ -153,8 +154,11 @@ export default function ProductModal({
             <span>Etiqueta</span>
             <select value={form.badge} onChange={change("badge")}>
               <option value="">Sin etiqueta</option>
-              <option value="Nuevo">Nuevo</option>
-              <option value="Top">Top</option>
+              {PRODUCT_BADGES.map((badge) => (
+                <option key={badge} value={badge}>
+                  {badge}
+                </option>
+              ))}
             </select>
           </label>
 
