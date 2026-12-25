@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lila Store CA · Maquillaje y cuidado de la piel</title>
+  <meta name="description" content="Boceto de tienda online Lila Store CA: maquillaje, cuidado de la piel y brochas. Compra solo en nuestros canales oficiales." />
+  <meta name="theme-color" content="#C389F1" />
+  <script>
+    /* La tienda requiere una sesión activa (demo local). */
+    (function () {
+      try {
+        var raw = localStorage.getItem("lila.session.v1");
+        var session = raw ? JSON.parse(raw) : null;
+        var valid = session && (session.email || session.guest === true) && (!session.expires || Date.now() <= session.expires);
+        if (valid) return;
+        if (raw) localStorage.removeItem("lila.session.v1");
+      } catch (error) {
+        /* sin almacenamiento: se pide la cuenta igual */
+      }
+      var next = "tienda.html" + location.search + location.hash;
+      location.replace("cuenta.html?next=" + encodeURIComponent(next));
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23EFE2FF'/%3E%3Ccircle cx='50' cy='50' r='40' fill='%23C389F1'/%3E%3Ctext x='50' y='63' font-family='cursive' font-size='34' fill='%23fff' text-anchor='middle'%3ELi%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261213-8" />
+</head>
+<body id="top">
+
+  <!-- ============ Iconos (sprite) ============ -->
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.6 4.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.4 8h13.2l-1 12.1a1.6 1.6 0 0 1-1.6 1.5H8a1.6 1.6 0 0 1-1.6-1.5L5.4 8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 8V6.6a2.8 2.8 0 0 1 5.6 0V8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.3s-7.3-4.6-7.3-9.7A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.3 3.2c0 5.1-7.3 9.7-7.3 9.7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.6 2.7 4 5.7 4 9s-1.4 6.3-4 9c-2.6-2.7-4-5.7-4-9s1.4-6.3 4-9Z" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12.04 2.5A9.4 9.4 0 0 0 3.9 16.6L2.6 21.4l4.9-1.3a9.4 9.4 0 1 0 4.5-17.6Zm0 17.1a7.7 7.7 0 0 1-3.9-1.1l-.3-.2-2.9.8.8-2.8-.2-.3a7.7 7.7 0 1 1 6.5 3.6Z" fill="currentColor"/><path d="M16.5 13.2c-.2-.1-1.3-.6-1.5-.7-.2-.1-.4-.1-.6.1l-.7.9c-.1.2-.3.2-.5.1a6 6 0 0 1-3-2.6c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3.2-.5s0-.4 0-.5l-.7-1.7c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.1 0 1.2.9 2.4 1 2.6.1.2 1.6 2.6 4 3.5 2.3.9 2.4.6 2.9.6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2Z" fill="currentColor"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.5 7.5H12v9H2.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 10h4.3l3.2 3v3.5H12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="1.9" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="16.5" cy="17.5" r="1.9" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.8 5.8v5.6c0 4.3 2.9 7.6 7.2 9.2 4.3-1.6 7.2-4.9 7.2-9.2V5.8L12 3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.8 11.8 2.2 2.2 4.2-4.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M14.5 4H18a1.8 1.8 0 0 1 1.8 1.8v12.4A1.8 1.8 0 0 1 18 20h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="m10 8-4 4 4 4M6 12h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V5.2c0-.7.5-1.2 1.2-1.2h2.6c.7 0 1.2.5 1.2 1.2V7M6.5 7l.9 11.6c.1.8.7 1.4 1.5 1.4h6.2c.8 0 1.4-.6 1.5-1.4L17.5 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2.5c.6 4.6 2.9 6.9 7.5 7.5-4.6.6-6.9 2.9-7.5 7.5-.6-4.6-2.9-6.9-7.5-7.5 4.6-.6 6.9-2.9 7.5-7.5Z" fill="currentColor"/><path d="M19 15.5c.3 2.2 1.3 3.2 3.5 3.5-2.2.3-3.2 1.3-3.5 3.5-.3-2.2-1.3-3.2-3.5-3.5 2.2-.3 3.2-1.3 3.5-3.5Z" fill="currentColor" opacity=".7"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 48 48"><path d="M24 5.5 45 40.5a3.2 3.2 0 0 1-2.8 4.8H5.8A3.2 3.2 0 0 1 3 40.5L24 5.5Z" fill="#E8C8FF" stroke="#C389F1" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 18v12" fill="none" stroke="#9F5DE2" stroke-width="4.6" stroke-linecap="round"/><circle cx="24" cy="37.5" r="2.7" fill="#9F5DE2"/></symbol>
+  </svg>
+
+  <!-- ============ Header ============ -->
+  <header class="site-header" id="header">
+    <div class="wrap header-in">
+      <div class="header-side">
+        <button class="icon-btn" id="menuBtn" aria-label="Abrir menú" aria-controls="menuDrawer" aria-expanded="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+
+      <a class="brand" href="#top">
+        <svg class="logo" viewBox="0 0 220 220" role="img" aria-label="Lila Store CA">
+          <circle cx="110" cy="110" r="104" fill="#EFE2FF"/>
+          <circle cx="110" cy="110" r="86" fill="#C389F1"/>
+          <text x="110" y="128" text-anchor="middle" font-family="Pacifico, 'Brush Script MT', cursive" font-size="70" fill="#E8C8FF" transform="translate(3.5 4.5)">Lila</text>
+          <text x="110" y="128" text-anchor="middle" font-family="Pacifico, 'Brush Script MT', cursive" font-size="70" fill="#FFFFFF">Lila</text>
+          <text x="150" y="170" text-anchor="middle" font-family="Poppins, sans-serif" font-size="16.5" font-weight="600" fill="#9F5DE2" letter-spacing="2.4" transform="rotate(-17 150 170)">STORE CA</text>
+        </svg>
+      </a>
+
+      <div class="header-actions">
+        <button class="icon-btn account-btn" id="accountBtn" type="button" aria-label="Mi cuenta" aria-controls="accountOverlay" aria-expanded="false">
+          <span class="avatar avatar--sm" id="headerAvatar" aria-hidden="true">L</span>
+        </button>
+        <button class="icon-btn" id="searchBtn" aria-label="Buscar productos" aria-controls="searchBar" aria-expanded="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        </button>
+        <button class="icon-btn cart-btn" id="cartBtn" aria-label="Abrir carrito" aria-controls="cartDrawer" aria-expanded="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg>
+          <span class="cart-count" id="cartCount" hidden>0</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="search" id="searchBar">
+      <div class="wrap">
+        <label class="sr-only" for="searchInput">Buscar en la tienda</label>
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="searchInput" type="search" placeholder="Busca labiales, brochas, bolsas…" autocomplete="off" />
+        <button class="icon-btn" id="searchClose" aria-label="Cerrar buscador">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="inicio" aria-label="Novedades y canales oficiales">
+      <div class="hero-track" id="heroTrack">
+        <!-- Slide 1 -->
+        <article class="slide">
+          <div class="wrap">
+            <div class="slide-head">
+              <svg class="alerta" aria-hidden="true"><use href="#i-alert"/></svg>
+              <h1 class="hero-title">¡Compra solo en nuestros canales oficiales!</h1>
+            </div>
+
+            <div class="hero-card">
+              <div class="hero-media">
+                <svg class="hero-art" viewBox="0 0 480 330" role="img" aria-label="Un celular y un computador mostrando la tienda Lila Store CA">
+                  <ellipse cx="250" cy="296" rx="185" ry="16" fill="#C9A6EC" opacity=".3"/>
+                  <!-- Laptop -->
+                  <g>
+                    <rect x="152" y="38" width="300" height="200" rx="15" fill="#fff" stroke="#E2CCF7" stroke-width="3"/>
+                    <rect x="164" y="50" width="276" height="176" rx="9" fill="#FBF6FF"/>
+                    <rect x="176" y="62" width="252" height="26" rx="7" fill="#F1E3FF"/>
+                    <text x="190" y="80" font-family="Pacifico, cursive" font-size="15" fill="#9F5DE2">Lila</text>
+                    <rect x="212" y="71" width="52" height="7" rx="3.5" fill="#DCC2F5"/>
+                    <rect x="382" y="71" width="14" height="7" rx="3.5" fill="#DCC2F5"/>
+                    <rect x="402" y="71" width="14" height="7" rx="3.5" fill="#DCC2F5"/>
+                    <rect x="176" y="98" width="252" height="46" rx="8" fill="url(#heroGrad)"/>
+                    <text x="302" y="119" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" letter-spacing="2.6" fill="#fff" opacity=".9">NUEVA COLECCIÓN</text>
+                    <text x="302" y="134" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.5" letter-spacing="1.2" fill="#fff" opacity=".75">DESCUBRE LO NUEVO DE LILA</text>
+                    <g fill="#EFE1FD">
+                      <rect x="176" y="156" width="76" height="56" rx="8"/>
+                      <rect x="264" y="156" width="76" height="56" rx="8"/>
+                      <rect x="352" y="156" width="76" height="56" rx="8"/>
+                    </g>
+                    <g fill="#C389F1">
+                      <circle cx="214" cy="180" r="11" opacity=".8"/>
+                      <circle cx="302" cy="180" r="11" opacity=".8"/>
+                      <circle cx="390" cy="180" r="11" opacity=".8"/>
+                    </g>
+                    <g fill="#D9C2F1">
+                      <rect x="192" y="198" width="44" height="5" rx="2.5"/>
+                      <rect x="280" y="198" width="44" height="5" rx="2.5"/>
+                      <rect x="368" y="198" width="44" height="5" rx="2.5"/>
+                    </g>
+                    <!-- base -->
+                    <path d="M140 238h324l24 24H116l24-24Z" fill="#F2E6FD" stroke="#E2CCF7" stroke-width="2"/>
+                    <rect x="270" y="244" width="64" height="6" rx="3" fill="#DCC6F2"/>
+                    <!-- badge -->
+                    <circle cx="432" cy="56" r="27" fill="#9F5DE2"/>
+                    <path d="m421 56 7 7 14-15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </g>
+                  <!-- Phone -->
+                  <g>
+                    <rect x="30" y="118" width="118" height="196" rx="22" fill="#2F1B45"/>
+                    <rect x="38" y="126" width="102" height="180" rx="16" fill="#fff"/>
+                    <rect x="38" y="126" width="102" height="30" rx="16" fill="#C389F1"/>
+                    <circle cx="54" cy="141" r="8" fill="#E8C8FF"/>
+                    <rect x="68" y="135" width="40" height="6" rx="3" fill="#fff" opacity=".9"/>
+                    <rect x="68" y="145" width="26" height="4" rx="2" fill="#fff" opacity=".6"/>
+                    <rect x="46" y="168" width="72" height="16" rx="8" fill="#F1E3FF"/>
+                    <rect x="46" y="192" width="58" height="16" rx="8" fill="#E8C8FF"/>
+                    <rect x="46" y="216" width="76" height="16" rx="8" fill="#F1E3FF"/>
+                    <rect x="46" y="240" width="54" height="16" rx="8" fill="#E8C8FF"/>
+                    <rect x="46" y="268" width="86" height="24" rx="12" fill="#9F5DE2"/>
+                    <text x="89" y="284" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8" font-weight="600" fill="#fff">Ver colección</text>
+                  </g>
+                  <!-- Floating chat -->
+                  <g>
+                    <rect x="16" y="72" width="128" height="58" rx="12" fill="#fff" stroke="#E8C8FF" stroke-width="2"/>
+                    <circle cx="34" cy="90" r="8" fill="#C389F1"/>
+                    <rect x="48" y="85" width="56" height="6" rx="3" fill="#DCC2F5"/>
+                    <rect x="48" y="95" width="36" height="5" rx="2.5" fill="#EADCF9"/>
+                    <rect x="26" y="108" width="90" height="6" rx="3" fill="#EADCF9"/>
+                    <rect x="26" y="118" width="62" height="6" rx="3" fill="#EADCF9"/>
+                    <path d="M132 118l10 8-14 2Z" fill="#fff" stroke="#E8C8FF" stroke-width="2"/>
+                  </g>
+                  <defs>
+                    <linearGradient id="heroGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#C389F1"/>
+                      <stop offset="1" stop-color="#9F5DE2"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+
+              <div class="hero-copy">
+                <p class="hero-lead">Estos son nuestros sitios autorizados para que <strong>siempre verifiques</strong> antes de realizar una compra:</p>
+                <div class="official">
+                  <div class="official-row">
+                    <span class="official-label">Sitio web oficial:</span>
+                    <a class="pill" href="#coleccion">
+                      <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>
+                      <span>www.lilastoreca.com</span>
+                    </a>
+                  </div>
+                  <div class="official-row">
+                    <span class="official-label">Línea de atención WhatsApp:</span>
+                    <a class="pill" href="https://wa.me/573000000000" target="_blank" rel="noopener">
+                      <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
+                      <span>+57 300 000 0000</span>
+                    </a>
+                  </div>
+                </div>
+                <p class="hero-note">Nunca te escribiremos desde números desconocidos ni pediremos pagos por fuera de estos canales.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slide 2 -->
+        <article class="slide">
+          <div class="wrap">
+            <div class="slide-head">
+              <svg class="alerta alerta--soft" aria-hidden="true"><use href="#i-truck"/></svg>
+              <h2 class="hero-title">Entregas rápidas y seguras</h2>
+            </div>
+            <div class="hero-card">
+              <div class="hero-media">
+                <div class="feature-media"><svg class="icon icon-xl" aria-hidden="true"><use href="#i-truck"/></svg></div>
+              </div>
+              <div class="hero-copy">
+                <h3 class="feature-title">Despachamos a todo el país</h3>
+                <p class="hero-lead">Entregas entre <strong>24 y 72 horas hábiles</strong>. Tu pedido viaja protegido y empacado como un regalo: bolsa y lazo de cortesía incluidos.</p>
+                <ul class="ticks">
+                  <li>Guía de seguimiento en tiempo real</li>
+                  <li>Empaque de regalo sin costo</li>
+                  <li>Cambios fáciles hasta 8 días</li>
+                </ul>
+                <a class="pill" href="#coleccion">Ver la colección
+                  <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slide 3 -->
+        <article class="slide">
+          <div class="wrap">
+            <div class="slide-head">
+              <svg class="alerta alerta--soft" aria-hidden="true"><use href="#i-shield"/></svg>
+              <h2 class="hero-title">Compra segura, paga a tu ritmo</h2>
+            </div>
+            <div class="hero-card">
+              <div class="hero-media">
+                <div class="feature-media"><svg class="icon icon-xl" aria-hidden="true"><use href="#i-shield"/></svg></div>
+              </div>
+              <div class="hero-copy">
+                <h3 class="feature-title">Métodos de pago confiables</h3>
+                <p class="hero-lead">Paga con tarjeta, PSE, Nequi o Bancolombia. También tenemos <strong>contraentrega</strong> en ciudades principales.</p>
+                <div class="chips">
+                  <span class="chip">Visa</span>
+                  <span class="chip">Mastercard</span>
+                  <span class="chip">Nequi</span>
+                  <span class="chip">PSE</span>
+                  <span class="chip">Contraentrega</span>
+                </div>
+                <p class="hero-note">Tus datos se procesan con cifrado SSL. No almacenamos información de tu tarjeta.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="hero-controls">
+        <button class="hero-arrow" id="heroPrev" aria-label="Diapositiva anterior">
+          <svg class="icon" aria-hidden="true"><use href="#i-left"/></svg>
+        </button>
+        <div class="hero-dots" id="heroDots" role="group" aria-label="Ir a la diapositiva"></div>
+        <button class="hero-arrow" id="heroNext" aria-label="Diapositiva siguiente">
+          <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="section" id="categorias">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="eyebrow">Elige una categoría</h2>
+        </div>
+
+        <div class="cats">
+          <a class="cat" href="#coleccion">
+            <span class="cat-media">
+              <svg viewBox="0 0 120 120" role="img" aria-label="Labial de maquillaje">
+                <ellipse cx="60" cy="104" rx="26" ry="5" fill="#9F5DE2" opacity=".16"/>
+                <path d="M48 60V40c0-9 5-15 12-15 6 0 10 4 12 10l-4 25Z" fill="#DE9AED"/>
+                <path d="M54 48V40c0-5 2-8 5-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+                <rect x="46" y="60" width="28" height="8" rx="3" fill="#E8C8FF"/>
+                <rect x="46" y="66" width="28" height="36" rx="7" fill="#9F5DE2"/>
+                <rect x="51" y="71" width="5" height="24" rx="2.5" fill="#fff" opacity=".3"/>
+              </svg>
+            </span>
+            <span class="cat-label">Maquillaje</span>
+          </a>
+
+          <a class="cat" href="#coleccion">
+            <span class="cat-media">
+              <svg viewBox="0 0 120 120" role="img" aria-label="Crema para el cuidado de la piel">
+                <ellipse cx="60" cy="100" rx="30" ry="5" fill="#9F5DE2" opacity=".16"/>
+                <rect x="30" y="48" width="60" height="46" rx="13" fill="#C389F1"/>
+                <rect x="26" y="32" width="68" height="21" rx="9" fill="#9F5DE2"/>
+                <rect x="38" y="58" width="7" height="24" rx="3.5" fill="#fff" opacity=".35"/>
+                <rect x="47" y="64" width="40" height="18" rx="6" fill="#fff" opacity=".9"/>
+                <rect x="53" y="70" width="28" height="3" rx="1.5" fill="#C389F1"/>
+                <rect x="53" y="76" width="18" height="2.5" rx="1.25" fill="#DDBEF5"/>
+              </svg>
+            </span>
+            <span class="cat-label">Cuidado de la Piel</span>
+          </a>
+
+          <a class="cat" href="#coleccion">
+            <span class="cat-media">
+              <svg viewBox="0 0 120 120" role="img" aria-label="Brochas y esponjas">
+                <ellipse cx="60" cy="102" rx="28" ry="5" fill="#9F5DE2" opacity=".16"/>
+                <g transform="translate(60 72)">
+                  <g transform="rotate(-24)">
+                    <rect x="-3.5" y="-4" width="7" height="36" rx="3.5" fill="#9F5DE2"/>
+                    <rect x="-5" y="-14" width="10" height="10" rx="2" fill="#E8C8FF"/>
+                    <path d="M-8 -14c0-11 5-16 8-16s8 5 8 16Z" fill="#C389F1"/>
+                  </g>
+                  <g>
+                    <rect x="-3.5" y="-4" width="7" height="36" rx="3.5" fill="#B875EC"/>
+                    <rect x="-5" y="-14" width="10" height="10" rx="2" fill="#E8C8FF"/>
+                    <path d="M-8 -14c0-11 5-16 8-16s8 5 8 16Z" fill="#DE9AED"/>
+                  </g>
+                  <g transform="rotate(24)">
+                    <rect x="-3.5" y="-4" width="7" height="36" rx="3.5" fill="#9F5DE2"/>
+                    <rect x="-5" y="-14" width="10" height="10" rx="2" fill="#E8C8FF"/>
+                    <path d="M-8 -14c0-11 5-16 8-16s8 5 8 16Z" fill="#C389F1"/>
+                  </g>
+                </g>
+              </svg>
+            </span>
+            <span class="cat-label">Brochas y Esponjas</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--collection" id="coleccion">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow eyebrow--sm">¡Nueva colección!</p>
+          <h2 class="section-title">¡Descubre lo nuevo de Lila! <span class="sparkle">✨</span></h2>
+        </div>
+
+        <div class="products" id="products">
+
+          <!-- Producto 1 -->
+          <article class="product" data-name="Bolsa Moño Pequeña" data-ref="LM-01" data-price="89900" data-type="bag-soft">
+            <div class="product-media">
+              <span class="badge">Nuevo</span>
+              <button class="heart" aria-label="Añadir Bolsa Moño Pequeña a favoritos" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>
+              </button>
+              <svg class="illus illus-bag" viewBox="0 0 300 270" role="img" aria-label="Bolsa de regalo lila con lazo">
+                <ellipse cx="150" cy="240" rx="82" ry="11" fill="#B98BE0" opacity=".28"/>
+                <path d="M88 96h124a14 14 0 0 1 14 14v108a14 14 0 0 1-14 14H88a14 14 0 0 1-14-14V110a14 14 0 0 1 14-14Z" fill="#F1DEFF" stroke="#C389F1" stroke-width="2.5"/>
+                <path d="M74 110h152v16H74z" fill="#fff" opacity=".5"/>
+                <path d="M118 96c0-26 64-26 64 0" fill="none" stroke="#9F5DE2" stroke-width="5" stroke-linecap="round"/>
+                <path d="M149 102c-16-31-58-27-50-3 7 22 42 9 50 3Z" fill="#B875EC"/>
+                <path d="M151 102c16-31 58-27 50-3-7 22-42 9-50 3Z" fill="#C389F1"/>
+                <path d="M144 100c-11 3-24 11-26 25 15 1 25-8 29-18Z" fill="#9F5DE2"/>
+                <path d="M156 100c11 3 24 11 26 25-15 1-25-8-29-18Z" fill="#A96AE6"/>
+                <circle cx="150" cy="101" r="10" fill="#9F5DE2"/>
+                <g transform="rotate(-4 150 168)">
+                  <rect x="100" y="140" width="100" height="64" rx="7" fill="#fff" stroke="#DCBAF8" stroke-width="2"/>
+                  <text x="150" y="160" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" font-weight="600" fill="#9F5DE2">Entrega especial</text>
+                  <text x="150" y="173" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" fill="#7B6694">para ti</text>
+                  <path d="M150 196c-6-4-11-7.6-11-12a5.4 5.4 0 0 1 11-3 5.4 5.4 0 0 1 11 3c0 4.4-5 8-11 12Z" fill="#C389F1"/>
+                </g>
+                <circle cx="96" cy="132" r="3" fill="#fff" opacity=".8"/>
+                <circle cx="206" cy="142" r="2.5" fill="#fff" opacity=".7"/>
+                <circle cx="100" cy="214" r="2.5" fill="#fff" opacity=".7"/>
+                <circle cx="202" cy="208" r="3" fill="#fff" opacity=".8"/>
+              </svg>
+              <button class="quick" data-quick>Vista rápida <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></button>
+            </div>
+            <div class="product-info">
+              <h3>Bolsa Moño Pequeña</h3>
+                  <p class="price">$89.900</p>
+              <button class="btn-add" data-add>Agregar <svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg></button>
+            </div>
+          </article>
+
+          <!-- Producto 2 -->
+          <article class="product" data-name="Bolsa Moño Mediana" data-ref="LM-02" data-price="119900" data-type="bag-violet">
+            <div class="product-media">
+              <span class="badge">Nuevo</span>
+              <button class="heart" aria-label="Añadir Bolsa Moño Mediana a favoritos" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>
+              </button>
+              <svg class="illus illus-bag" viewBox="0 0 300 270" role="img" aria-label="Bolsa de regalo violeta con lazo">
+                <ellipse cx="150" cy="240" rx="82" ry="11" fill="#B98BE0" opacity=".28"/>
+                <path d="M88 96h124a14 14 0 0 1 14 14v108a14 14 0 0 1-14 14H88a14 14 0 0 1-14-14V110a14 14 0 0 1 14-14Z" fill="#E3C6FA" stroke="#9F5DE2" stroke-width="2.5"/>
+                <path d="M74 110h152v16H74z" fill="#fff" opacity=".45"/>
+                <path d="M118 96c0-26 64-26 64 0" fill="none" stroke="#7F3FC4" stroke-width="5" stroke-linecap="round"/>
+                <path d="M149 102c-16-31-58-27-50-3 7 22 42 9 50 3Z" fill="#9F5DE2"/>
+                <path d="M151 102c16-31 58-27 50-3-7 22-42 9-50 3Z" fill="#B875EC"/>
+                <path d="M144 100c-11 3-24 11-26 25 15 1 25-8 29-18Z" fill="#7F3FC4"/>
+                <path d="M156 100c11 3 24 11 26 25-15 1-25-8-29-18Z" fill="#8E4FD0"/>
+                <circle cx="150" cy="101" r="10" fill="#7F3FC4"/>
+                <g transform="rotate(4 150 168)">
+                  <rect x="100" y="140" width="100" height="64" rx="7" fill="#fff" stroke="#D2ABF2" stroke-width="2"/>
+                  <text x="150" y="160" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" font-weight="600" fill="#9F5DE2">Entrega especial</text>
+                  <text x="150" y="173" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" fill="#7B6694">para ti</text>
+                  <path d="M150 196c-6-4-11-7.6-11-12a5.4 5.4 0 0 1 11-3 5.4 5.4 0 0 1 11 3c0 4.4-5 8-11 12Z" fill="#9F5DE2"/>
+                </g>
+                <circle cx="96" cy="132" r="3" fill="#fff" opacity=".7"/>
+                <circle cx="206" cy="142" r="2.5" fill="#fff" opacity=".6"/>
+                <circle cx="100" cy="214" r="2.5" fill="#fff" opacity=".6"/>
+                <circle cx="202" cy="208" r="3" fill="#fff" opacity=".7"/>
+              </svg>
+              <button class="quick" data-quick>Vista rápida <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></button>
+            </div>
+            <div class="product-info">
+              <h3>Bolsa Moño Mediana</h3>
+                  <p class="price">$119.900</p>
+              <button class="btn-add" data-add>Agregar <svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg></button>
+            </div>
+          </article>
+
+          <!-- Producto 3 -->
+          <article class="product" data-name="Labial Cremoso Lila" data-ref="LB-04" data-price="45900" data-type="lipstick">
+            <div class="product-media">
+              <span class="badge">Nuevo</span>
+              <button class="heart" aria-label="Añadir Labial Cremoso Lila a favoritos" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>
+              </button>
+              <svg class="illus" viewBox="0 0 300 270" role="img" aria-label="Labial cremoso tono lila">
+                <ellipse cx="150" cy="238" rx="62" ry="10" fill="#B98BE0" opacity=".28"/>
+                <rect x="122" y="130" width="56" height="92" rx="13" fill="#9F5DE2"/>
+                <rect x="122" y="130" width="56" height="14" rx="7" fill="#fff" opacity=".32"/>
+                <rect x="122" y="154" width="56" height="10" fill="#7F3FC4" opacity=".55"/>
+                <path d="M126 116V82c0-15 9-26 24-26 11 0 19 8 22 19l-4 41Z" fill="#DE9AED"/>
+                <path d="M136 96V82c0-8 4-13 9-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".5"/>
+                <rect x="122" y="112" width="56" height="12" rx="4" fill="#E8C8FF"/>
+                <rect x="146" y="180" width="8" height="26" rx="4" fill="#fff" opacity=".22"/>
+                <path d="M212 92c.5 3.8 2.4 5.7 6.2 6.2-3.8.5-5.7 2.4-6.2 6.2-.5-3.8-2.4-5.7-6.2-6.2 3.8-.5 5.7-2.4 6.2-6.2Z" fill="#C389F1"/>
+                <path d="M88 176c.4 3.1 2 4.7 5.1 5.1-3.1.4-4.7 2-5.1 5.1-.4-3.1-2-4.7-5.1-5.1 3.1-.4 4.7-2 5.1-5.1Z" fill="#E8C8FF"/>
+              </svg>
+              <button class="quick" data-quick>Vista rápida <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></button>
+            </div>
+            <div class="product-info">
+              <h3>Labial Cremoso "Lila"</h3>
+                  <p class="price">$45.900</p>
+              <button class="btn-add" data-add>Agregar <svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg></button>
+            </div>
+          </article>
+
+          <!-- Producto 4 -->
+          <article class="product" data-name="Kit Brochas Esencial" data-ref="BR-07" data-price="129900" data-type="brushes">
+            <div class="product-media">
+              <span class="badge badge--top">Top</span>
+              <button class="heart" aria-label="Añadir Kit Brochas Esencial a favoritos" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>
+              </button>
+              <svg class="illus" viewBox="0 0 300 270" role="img" aria-label="Kit de brochas y esponjas">
+                <ellipse cx="150" cy="238" rx="66" ry="10" fill="#B98BE0" opacity=".28"/>
+                <g transform="translate(150 176)">
+                  <g transform="rotate(-18)">
+                    <rect x="-7" y="-104" width="14" height="94" rx="7" fill="#9F5DE2"/>
+                    <rect x="-9" y="-116" width="18" height="14" rx="3" fill="#E8C8FF"/>
+                    <path d="M-13 -116c0-20 8-29 13-29s13 9 13 29Z" fill="#C389F1"/>
+                  </g>
+                  <g>
+                    <rect x="-7" y="-96" width="14" height="86" rx="7" fill="#B875EC"/>
+                    <rect x="-9" y="-108" width="18" height="14" rx="3" fill="#E8C8FF"/>
+                    <path d="M-13 -108c0-20 8-29 13-29s13 9 13 29Z" fill="#DE9AED"/>
+                  </g>
+                  <g transform="rotate(18)">
+                    <rect x="-7" y="-104" width="14" height="94" rx="7" fill="#9F5DE2"/>
+                    <rect x="-9" y="-116" width="18" height="14" rx="3" fill="#E8C8FF"/>
+                    <path d="M-13 -116c0-20 8-29 13-29s13 9 13 29Z" fill="#C389F1"/>
+                  </g>
+                  <path d="M-52 -10h104a10 10 0 0 1 10 10v46a16 16 0 0 1-16 16H-46a16 16 0 0 1-16-16V0a10 10 0 0 1 10-10Z" fill="#C389F1"/>
+                  <path d="M-36 0h72v52h-72z" fill="#fff" opacity=".22"/>
+                  <rect x="-26" y="18" width="52" height="4" rx="2" fill="#fff" opacity=".55"/>
+                  <rect x="-16" y="28" width="32" height="3" rx="1.5" fill="#fff" opacity=".4"/>
+                </g>
+                <path d="M222 106c.5 3.8 2.4 5.7 6.2 6.2-3.8.5-5.7 2.4-6.2 6.2-.5-3.8-2.4-5.7-6.2-6.2 3.8-.5 5.7-2.4 6.2-6.2Z" fill="#C389F1"/>
+              </svg>
+              <button class="quick" data-quick>Vista rápida <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></button>
+            </div>
+            <div class="product-info">
+              <h3>Kit Brochas Esencial</h3>
+                  <p class="price">$129.900</p>
+              <button class="btn-add" data-add>Agregar <svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg></button>
+            </div>
+          </article>
+
+          <!-- Producto 5 -->
+          <article class="product" data-name="Crema Glow Hidratante" data-ref="CP-11" data-price="79900" data-type="jar">
+            <div class="product-media">
+              <span class="badge">Nuevo</span>
+              <button class="heart" aria-label="Añadir Crema Glow Hidratante a favoritos" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>
+              </button>
+              <svg class="illus" viewBox="0 0 300 270" role="img" aria-label="Crema hidratante Glow">
+                <ellipse cx="150" cy="238" rx="66" ry="10" fill="#B98BE0" opacity=".28"/>
+                <rect x="92" y="138" width="116" height="94" rx="28" fill="#C389F1"/>
+                <rect x="92" y="190" width="116" height="42" rx="21" fill="#B875EC"/>
+                <rect x="82" y="106" width="136" height="44" rx="21" fill="#9F5DE2"/>
+                <rect x="94" y="114" width="112" height="10" rx="5" fill="#fff" opacity=".22"/>
+                <rect x="112" y="156" width="76" height="42" rx="10" fill="#fff" opacity=".93"/>
+                <rect x="124" y="166" width="52" height="4" rx="2" fill="#9F5DE2"/>
+                <rect x="124" y="176" width="38" height="3" rx="1.5" fill="#D2ABF2"/>
+                <rect x="124" y="184" width="44" height="3" rx="1.5" fill="#E3CCF8"/>
+                <rect x="102" y="160" width="8" height="34" rx="4" fill="#fff" opacity=".28"/>
+                <path d="M222 96c.5 3.8 2.4 5.7 6.2 6.2-3.8.5-5.7 2.4-6.2 6.2-.5-3.8-2.4-5.7-6.2-6.2 3.8-.5 5.7-2.4 6.2-6.2Z" fill="#C389F1"/>
+              </svg>
+              <button class="quick" data-quick>Vista rápida <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></button>
+            </div>
+            <div class="product-info">
+              <h3>Crema Glow Hidratante</h3>
+                  <p class="price">$79.900</p>
+              <button class="btn-add" data-add>Agregar <svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg></button>
+            </div>
+          </article>
+
+          <!-- Producto 6 -->
+          <article class="product" data-name="Paleta Sombras Aurora" data-ref="SM-19" data-price="99900" data-type="palette">
+            <div class="product-media">
+              <span class="badge badge--top">Top</span>
+              <button class="heart" aria-label="Añadir Paleta Sombras Aurora a favoritos" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>
+              </button>
+              <svg class="illus" viewBox="0 0 300 270" role="img" aria-label="Paleta de sombras Aurora">
+                <ellipse cx="150" cy="236" rx="76" ry="10" fill="#B98BE0" opacity=".28"/>
+                <rect x="66" y="104" width="168" height="112" rx="18" fill="#9F5DE2"/>
+                <rect x="78" y="116" width="144" height="88" rx="11" fill="#F3E4FF"/>
+                <text x="150" y="136" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9" letter-spacing="3" fill="#9F5DE2">AURORA</text>
+                <g>
+                  <circle cx="102" cy="156" r="11" fill="#E8C8FF"/>
+                  <circle cx="134" cy="156" r="11" fill="#C389F1"/>
+                  <circle cx="166" cy="156" r="11" fill="#B875EC"/>
+                  <circle cx="198" cy="156" r="11" fill="#9F5DE2"/>
+                  <circle cx="118" cy="184" r="11" fill="#F6DFFF"/>
+                  <circle cx="150" cy="184" r="11" fill="#D9A7F0"/>
+                  <circle cx="182" cy="184" r="11" fill="#8E4FD0"/>
+                </g>
+                <path d="M206 226l30-38 8 6-30 38Z" fill="#C389F1"/>
+                <path d="M236 188l8-10c2-3 6-3 8-1s2 6-1 8l-7 9Z" fill="#E8C8FF"/>
+                <circle cx="228" cy="92" r="18" fill="#E8C8FF" opacity=".8"/>
+              </svg>
+              <button class="quick" data-quick>Vista rápida <svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></button>
+            </div>
+            <div class="product-info">
+              <h3>Paleta Sombras Aurora</h3>
+                  <p class="price">$99.900</p>
+              <button class="btn-add" data-add>Agregar <svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg></button>
+            </div>
+          </article>
+
+        </div>
+
+        <p class="no-results" id="noResults" hidden>No encontramos productos con esa búsqueda. Prueba con otra palabra ✨</p>
+
+        <div class="section-cta">
+          <a class="btn-ghost" href="#coleccion">Ver toda la tienda <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Beneficios de comprar en Lila Store">
+      <div class="wrap">
+        <div class="benefits">
+          <div class="benefit">
+            <span class="benefit-icon"><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg></span>
+            <div>
+              <h3>Envíos a todo el país</h3>
+            </div>
+          </div>
+          <div class="benefit">
+            <span class="benefit-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+            <div>
+              <h3>Compra 100% segura</h3>
+              <p>Pagos cifrados y confiables</p>
+            </div>
+          </div>
+          <div class="benefit">
+            <span class="benefit-icon"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg></span>
+            <div>
+              <h3>Atención personalizada</h3>
+              <p>Te asesoramos por WhatsApp</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <span class="wordmark">Lila <small>STORE CA</small></span>
+        <p>Maquillaje, cuidado de la piel y detalles que enamoran. Hecho con cariño en Colombia.</p>
+        <div class="social">
+          <a href="#" aria-label="Instagram de Lila Store">Instagram</a>
+          <a href="#" aria-label="TikTok de Lila Store">TikTok</a>
+          <a href="https://wa.me/573000000000" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3>Tienda</h3>
+        <a href="#coleccion">Nueva colección</a>
+        <a href="#categorias">Maquillaje</a>
+        <a href="#categorias">Cuidado de la piel</a>
+        <a href="#categorias">Brochas y esponjas</a>
+      </div>
+
+      <div class="footer-col">
+        <h3>Ayuda</h3>
+        <a href="#inicio">Envíos y entregas</a>
+        <a href="#inicio">Cambios y devoluciones</a>
+        <a href="#inicio">Preguntas frecuentes</a>
+        <a href="https://wa.me/573000000000" target="_blank" rel="noopener">Contáctanos</a>
+      </div>
+
+      <div class="footer-col">
+        <h3>Contacto</h3>
+        <a href="https://wa.me/573000000000" target="_blank" rel="noopener">+57 300 000 0000</a>
+        <a href="mailto:hola@lilastoreca.com">hola@lilastoreca.com</a>
+        <p>Lun a Sáb · 9:00 a 18:00</p>
+      </div>
+    </div>
+
+    <div class="wrap footer-bottom">
+      <div class="footer-legal">
+        <p>© 2026 Lila Store CA. Todos los derechos reservados.</p>
+        <p class="footer-note">Boceto de diseño · Los textos, precios e imágenes son de referencia.</p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/573000000000" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+    <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
+  </a>
+
+  <div class="scrim" id="scrim" hidden></div>
+
+  <!-- Menú móvil -->
+  <aside class="drawer drawer--left" id="menuDrawer" aria-hidden="true" aria-labelledby="menuTitle" inert>
+    <div class="drawer-head">
+      <h2 id="menuTitle" class="wordmark wordmark--dark">Lila <small>STORE CA</small></h2>
+      <button class="icon-btn" data-close aria-label="Cerrar menú">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div class="menu-user" id="menuUser" hidden>
+      <span class="avatar" id="menuAvatar" aria-hidden="true">L</span>
+      <div class="menu-user-info">
+        <p class="menu-user-name" id="menuUserName">Mi cuenta</p>
+        <p class="menu-user-mail" id="menuUserEmail"></p>
+      </div>
+      <button class="menu-logout" id="menuLogout" type="button" aria-label="Cerrar sesión">
+        <svg class="icon" aria-hidden="true"><use href="#i-logout"/></svg>
+      </button>
+    </div>
+    <nav class="menu-nav" aria-label="Navegación principal">
+      <a href="#coleccion" data-close>Tienda</a>
+      <a href="#categorias" data-close>Categorías</a>
+      <a href="#coleccion" data-close>Nueva colección</a>
+      <a href="#coleccion" data-close>Ofertas</a>
+      <a href="https://wa.me/573000000000" target="_blank" rel="noopener">Contacto</a>
+    </nav>
+    <div class="menu-foot">
+      <p>¿Necesitas ayuda para elegir?</p>
+      <a class="pill" href="https://wa.me/573000000000" target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
+        Escríbenos por WhatsApp
+      </a>
+      <p class="menu-small">Lun a Sáb · 9:00 a 18:00</p>
+    </div>
+  </aside>
+
+  <!-- Carrito -->
+  <aside class="drawer drawer--right" id="cartDrawer" aria-hidden="true" aria-labelledby="cartTitle" inert>
+    <div class="drawer-head">
+      <h2 id="cartTitle">Tu carrito</h2>
+      <button class="icon-btn" data-close aria-label="Cerrar carrito">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty">
+        <span class="cart-empty-ico"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg></span>
+        <p>Tu carrito está vacío</p>
+        <span>Agrega tus favoritos y vuelve aquí ✨</span>
+      </div>
+    </div>
+
+    <div class="cart-foot">
+      <div class="cart-total">
+        <span>Total</span>
+        <strong id="cartTotal">$0</strong>
+      </div>
+      <button class="btn-primary" id="checkoutBtn">
+        Finalizar compra
+        <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg>
+      </button>
+      <p class="cart-hint">Pago seguro · Envíos a todo el país</p>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ============ Modo edición (administrador) ============ -->
+  <div class="admin-bar" id="adminBar" hidden>
+    <span class="admin-bar-tag"><span class="admin-dot" aria-hidden="true"></span>Modo edición</span>
+    <span class="admin-bar-count" id="adminCount">6 productos</span>
+    <div class="admin-bar-actions">
+      <button class="admin-action admin-action--main" id="adminAdd" type="button">+ Nuevo producto</button>
+      <button class="admin-action" id="adminReset" type="button">Restaurar</button>
+      <button class="admin-action admin-action--out" id="adminLogout" type="button">Cerrar sesión</button>
+    </div>
+  </div>
+
+  <!-- Formulario de producto -->
+  <div class="admin-overlay" id="adminOverlay" hidden>
+    <div class="admin-dialog" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+      <div class="admin-dialog-head">
+        <h2 id="adminTitle">Nuevo producto</h2>
+        <button class="icon-btn" data-admin-close aria-label="Cerrar edición de producto">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <form id="adminForm" class="admin-form">
+        <input type="hidden" id="fId" />
+        <label class="field">
+          <span>Nombre del producto</span>
+          <input id="fName" required maxlength="60" placeholder="Bolsa Moño Pequeña" />
+        </label>
+        <div class="admin-grid">
+          <label class="field">
+            <span>Referencia</span>
+            <input id="fRef" maxlength="20" placeholder="LM-01" />
+          </label>
+          <label class="field">
+            <span>Precio (COP)</span>
+            <input id="fPrice" type="number" required min="0" step="100" placeholder="89900" />
+          </label>
+        </div>
+        <label class="field">
+          <span>Etiqueta</span>
+          <select id="fBadge">
+            <option value="">Sin etiqueta</option>
+            <option value="Nuevo">Nuevo</option>
+            <option value="Top">Top</option>
+          </select>
+        </label>
+        <div class="field">
+          <span id="fImageLabel">Imagen del producto</span>
+          <input class="admin-file" id="fImage" type="file" accept="image/*" aria-labelledby="fImageLabel" />
+        </div>
+        <p class="admin-hint">JPG, PNG o WebP. La imagen se ajusta sola para ocupar poco espacio.</p>
+        <div class="admin-preview" id="fPreview" aria-hidden="true">
+          <span class="admin-preview-empty">Sin imagen</span>
+        </div>
+        <button type="button" class="admin-img-clear" id="fImageClear" hidden>Quitar imagen</button>
+        <div class="admin-form-actions">
+          <button type="button" class="btn-ghost" id="adminCancel">Cancelar</button>
+          <button type="submit" class="btn-primary" id="adminSave">Guardar producto</button>
+        </div>
+        <p class="admin-hint">Los cambios se guardan en este navegador. Puedes volver al catálogo original con "Restaurar".</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Mi cuenta -->
+  <div class="admin-overlay account-overlay" id="accountOverlay" hidden>
+    <div class="admin-dialog admin-dialog--sm" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+      <div class="admin-dialog-head">
+        <h2 id="accountTitle">Mi cuenta</h2>
+        <button class="icon-btn" type="button" data-account-close aria-label="Cerrar mi cuenta">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <div class="account-body">
+        <div class="account-id">
+          <span class="avatar avatar--lg" id="accountAvatar" aria-hidden="true">L</span>
+          <div class="account-id-text">
+            <span class="account-badge" id="accountBadge" hidden>Administración</span>
+            <p class="account-name" id="accountName">Mi cuenta</p>
+            <p class="account-email" id="accountEmail"></p>
+          </div>
+        </div>
+        <div class="account-note">
+          <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+          <p id="accountNote">Tu sesión se guarda solo en este navegador durante 30 días.</p>
+        </div>
+        <a class="btn-primary account-login" id="accountLogin" href="cuenta.html" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg>
+          Crear cuenta o iniciar sesión
+        </a>
+        <button class="btn-primary" id="accountLogout" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-logout"/></svg>
+          <span id="accountLogoutText">Cerrar sesión</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/session.js?v=20261213-8"></script>
+  <script src="assets/js/main.js?v=20261213-8"></script>
+</body>
+</html>

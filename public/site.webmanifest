@@ -1,0 +1,24 @@
+{
+  "name": "Lila Store CA",
+  "short_name": "Lila",
+  "description": "Maquillaje, cuidado de la piel y accesorios de Lila Store CA.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F5E9FF",
+  "theme_color": "#C389F1",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

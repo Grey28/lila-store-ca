@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lila Store CA · Mi cuenta</title>
+  <meta name="description" content="Crea tu cuenta o inicia sesión para entrar a la tienda Lila Store CA." />
+  <meta name="theme-color" content="#C389F1" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23EFE2FF'/%3E%3Ccircle cx='50' cy='50' r='40' fill='%23C389F1'/%3E%3Ctext x='50' y='63' font-family='cursive' font-size='34' fill='%23fff' text-anchor='middle'%3ELi%3C/text%3E%3C/svg%3E" />
+
+  <script>
+    /* Si ya hay sesión activa, va directo a la tienda. */
+    (function () {
+      try {
+        var raw = localStorage.getItem("lila.session.v1");
+        var session = raw ? JSON.parse(raw) : null;
+        var alive = session && (!session.expires || Date.now() <= session.expires);
+        /* El modo invitada no bloquea esta página: aquí puede crear su cuenta. */
+        if (alive && session.guest === true) {
+          localStorage.removeItem("lila.session.v1");
+          return;
+        }
+        var valid = alive && session.email;
+        if (!valid) return;
+        var next = new URLSearchParams(location.search).get("next") || "tienda.html";
+        if (!/^tienda\.html(?:[?#].*)?$/i.test(next)) next = "tienda.html";
+        var parts = next.split("#");
+        var base = parts[0];
+        var hash = parts[1] ? "#" + parts[1] : "";
+        if (!/[?&]v=20261213-8(?:&|$)/.test(base)) {
+          base += (base.indexOf("?") > -1 ? "&" : "?") + "v=20261213-8";
+        }
+        location.replace(base + hash);
+      } catch (error) {
+        /* sin sesión */
+      }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261213-8" />
+  <link rel="stylesheet" href="assets/css/cuenta.css?v=20261213-8" />
+</head>
+<body class="auth-page">
+
+  <!-- ============ Iconos (sprite) ============ -->
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2.5c.6 4.6 2.9 6.9 7.5 7.5-4.6.6-6.9 2.9-7.5 7.5-.6-4.6-2.9-6.9-7.5-7.5 4.6-.6 6.9-2.9 7.5-7.5Z" fill="currentColor"/><path d="M19 15.5c.3 2.2 1.3 3.2 3.5 3.5-2.2.3-3.2 1.3-3.5 3.5-.3-2.2-1.3-3.2-3.5-3.5 2.2-.3 3.2-1.3 3.5-3.5Z" fill="currentColor" opacity=".7"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.3s-7.3-4.6-7.3-9.7A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.3 3.2c0 5.1-7.3 9.7-7.3 9.7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.4 8h13.2l-1 12.1a1.6 1.6 0 0 1-1.6 1.5H8a1.6 1.6 0 0 1-1.6-1.5L5.4 8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 8V6.6a2.8 2.8 0 0 1 5.6 0V8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.8 5.8v5.6c0 4.3 2.9 7.6 7.2 9.2 4.3-1.6 7.2-4.9 7.2-9.2V5.8L12 3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.8 11.8 2.2 2.2 4.2-4.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <main class="auth-shell">
+    <!-- Lado de marca -->
+    <section class="auth-intro" aria-labelledby="authTitle">
+      <div class="auth-intro-in">
+        <div class="auth-brand">
+          <svg class="auth-logo" viewBox="0 0 220 220" role="img" aria-label="Lila Store CA">
+            <circle cx="110" cy="110" r="104" fill="#EFE2FF"/>
+            <circle cx="110" cy="110" r="86" fill="#C389F1"/>
+            <text x="110" y="128" text-anchor="middle" font-family="Pacifico, 'Brush Script MT', cursive" font-size="70" fill="#E8C8FF" transform="translate(3.5 4.5)">Lila</text>
+            <text x="110" y="128" text-anchor="middle" font-family="Pacifico, 'Brush Script MT', cursive" font-size="70" fill="#FFFFFF">Lila</text>
+            <text x="150" y="170" text-anchor="middle" font-family="Poppins, sans-serif" font-size="16.5" font-weight="600" fill="#9F5DE2" letter-spacing="2.4" transform="rotate(-17 150 170)">STORE CA</text>
+          </svg>
+          <span class="auth-brand-text">
+            Lila Store CA
+            <small>Belleza con cariño</small>
+          </span>
+        </div>
+
+        <p class="auth-kicker">
+          <svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg>
+          Tu cuenta Lila
+        </p>
+
+        <h1 class="auth-title" id="authTitle">
+          Hola, <span class="auth-script">bonita</span>
+        </h1>
+
+        <p class="auth-lead">
+          Crea tu cuenta o inicia sesión para entrar a la tienda, guardar tus favoritos
+          y comprar más rápido.
+        </p>
+
+        <ul class="auth-benefits">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg> Guarda los productos que amas</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg> Compra en pocos pasos</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> Tus datos, solo en tu navegador</li>
+        </ul>
+
+        <p class="auth-demo">Demo local: las cuentas se guardan únicamente en este navegador.</p>
+      </div>
+    </section>
+
+    <!-- Formulario -->
+    <section class="auth-panel" aria-label="Acceso a tu cuenta">
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist" aria-label="Crear cuenta o iniciar sesión">
+          <button class="auth-tab" id="tabRegister" type="button" role="tab" aria-selected="true" aria-controls="panelRegister" data-tab="register">
+            Crear cuenta
+          </button>
+          <button class="auth-tab" id="tabLogin" type="button" role="tab" aria-selected="false" aria-controls="panelLogin" data-tab="login" tabindex="-1">
+            Iniciar sesión
+          </button>
+        </div>
+
+        <div class="auth-guest">
+          <p>¿Solo quieres echar un vistazo?</p>
+          <button class="auth-guest-btn" id="guestEnter" type="button">
+            Ver la tienda sin cuenta
+            <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg>
+          </button>
+        </div>
+
+        <!-- Registro -->
+        <form class="auth-form" id="panelRegister" role="tabpanel" aria-labelledby="tabRegister" novalidate>
+          <h2 class="auth-form-title">Crea tu cuenta</h2>
+
+          <div class="field">
+            <label for="regName">Nombre</label>
+            <input id="regName" name="name" type="text" required maxlength="50" autocomplete="name" placeholder="Tu nombre" />
+          </div>
+
+          <div class="field">
+            <label for="regEmail">Correo electrónico</label>
+            <input id="regEmail" name="email" type="email" required autocomplete="email" placeholder="tucorreo@ejemplo.com" />
+          </div>
+
+          <div class="field">
+            <label for="regPass">Contraseña</label>
+            <div class="field-wrap">
+              <input id="regPass" name="password" type="password" required minlength="6" autocomplete="new-password" placeholder="Mínimo 6 caracteres" />
+              <button class="field-eye" type="button" data-toggle-pass="regPass" aria-label="Ver contraseña">Ver</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="regPass2">Confirmar contraseña</label>
+            <div class="field-wrap">
+              <input id="regPass2" name="password2" type="password" required autocomplete="new-password" placeholder="Repite la contraseña" />
+              <button class="field-eye" type="button" data-toggle-pass="regPass2" aria-label="Ver contraseña">Ver</button>
+            </div>
+          </div>
+
+          <label class="auth-check">
+            <input type="checkbox" id="regTerms" name="terms" />
+            <span>Acepto los términos y la política de privacidad.</span>
+          </label>
+
+          <p class="auth-error" id="regError" role="alert" hidden></p>
+
+          <button class="btn-primary" type="submit">
+            Crear cuenta y entrar
+            <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg>
+          </button>
+
+          <p class="auth-switch">
+            ¿Ya tienes cuenta?
+            <button class="auth-link" type="button" data-goto="login">Inicia sesión</button>
+          </p>
+        </form>
+
+        <!-- Inicio de sesión -->
+        <form class="auth-form" id="panelLogin" role="tabpanel" aria-labelledby="tabLogin" hidden novalidate>
+          <h2 class="auth-form-title">Inicia sesión</h2>
+
+          <div class="field">
+            <label for="loginEmail">Correo electrónico</label>
+            <input id="loginEmail" name="email" type="email" required autocomplete="email" placeholder="tucorreo@ejemplo.com" />
+          </div>
+
+          <div class="field">
+            <label for="loginPass">Contraseña</label>
+            <div class="field-wrap">
+              <input id="loginPass" name="password" type="password" required autocomplete="current-password" placeholder="Tu contraseña" />
+              <button class="field-eye" type="button" data-toggle-pass="loginPass" aria-label="Ver contraseña">Ver</button>
+            </div>
+          </div>
+
+          <p class="auth-error" id="loginError" role="alert" hidden></p>
+
+          <button class="btn-primary" type="submit">
+            Entrar a la tienda
+            <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg>
+          </button>
+
+          <p class="auth-switch">
+            ¿No tienes cuenta?
+            <button class="auth-link" type="button" data-goto="register">Créala aquí</button>
+          </p>
+        </form>
+
+        <p class="auth-foot">
+          Al continuar aceptas nuestras políticas y el uso de tus datos para gestionar tu cuenta.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/session.js?v=20261213-8"></script>
+  <script src="assets/js/auth.js?v=20261213-8"></script>
+</body>
+</html>
